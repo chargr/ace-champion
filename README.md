@@ -3,7 +3,7 @@
 
 ## Usage
 ```
-ace-champ -S /path/to/server/install start cfg/
+ace-champ start cfg/
 ```
 where `cfg/` is the a directory containing settings.json (`-configjson`) and season.json (`-seasonjson`)
 
@@ -11,7 +11,8 @@ where `cfg/` is the a directory containing settings.json (`-configjson`) and sea
 
 ### Examples
 ```
-# launch server installed in /data/steam/AC-EVO-Server using the configuration provided in ./example/
+# launch server installed in /data/steam/AC-EVO-Server
+# using the configuration provided in ./example/
 ace-champ -S /data/steam/AC-EVO-Server/ start ./example/
 
 # stop server
