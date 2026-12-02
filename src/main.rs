@@ -13,28 +13,18 @@ use server::{ServerProcess, Supervisor};
 
 #[derive(Parser)]
 struct Cli {
+    #[arg(short = 'S', long)]
+    server_dir: Option<String>,
+
     #[command(subcommand)]
     command: Commands,
 }
 
 #[derive(Subcommand)]
 enum Commands {
-    Start {
-        #[command(flatten)]
-        common: CommonArgs,
-
-        #[command(flatten)]
-        start: StartArgs,
-    },
+    Start(CommonArgs),
     Stop(CommonArgs),
     Restart(CommonArgs),
-}
-
-#[derive(Args)]
-struct StartArgs {
-    /// change to dir before executing AssettoCorsaServer.exe
-    #[arg(short = 'S', long)]
-    server_dir: Option<String>,
 }
 
 #[derive(Args)]
@@ -53,10 +43,10 @@ fn main() -> Result<(), Box<dyn Error>> {
     let cli = Cli::parse();
 
     let result : Result<(), Box<dyn Error>> = match cli.command {
-        Commands::Start{common , start} => {
-            let install_dir = Path::new(&start.server_dir.unwrap_or(".".to_string())).canonicalize()?;
+        Commands::Start(args) => {
+            let install_dir = Path::new(&cli.server_dir.unwrap_or(".".to_string())).canonicalize()?;
             let mut supervisor = Supervisor::new(
-                ServerProcess::new(install_dir, common.config_dir)?
+                ServerProcess::new(install_dir, args.config_dir)?
             );
             supervisor.run()
         },
