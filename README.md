@@ -1,17 +1,18 @@
 # ACE Champion
-ACE Champion is a dedicated server manager for Assetto Corsa EVO.
+`ace-champ` is a quick rust wrapper for linux to execute and monitor AssettoCorsaEVOServer.
 
 ## Usage
 ```
-ace-champ start -S /path/to/server/install cfg/
+ace-champ -S /path/to/server/install start cfg/
 ```
 where `cfg/` is the a directory containing settings.json (`-configjson`) and season.json (`-seasonjson`)
-A pid and log will also be created in this directory.
+
+`wine` will be used from $PATH
 
 ### Examples
 ```
-# launch server installed in /data/steam/AC-EVO-Server
-ace-champ start -S /data/steam/AC-EVO-Server/ pcup-test/
+# launch server installed in /data/steam/AC-EVO-Server using the configuration provided in ./example/
+ace-champ start -S /data/steam/AC-EVO-Server/ ./example/
 
 # stop server
 ace-champ stop pcup-test/
@@ -37,7 +38,6 @@ make install PREFIX=/path/to/install
 * redirect output to logfile
 * pass SIGINT/SIGTERM to process
 
-## Roadmap
+## TODO
 * ServerLauncher.exe command conversion
-* Track Rotation
-* Championship Standings
+* Parse output for race and change track
