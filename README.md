@@ -1,5 +1,5 @@
 # ACE Champion
-`ace-champ` is a quick rust wrapper for linux to execute and monitor AssettoCorsaEVOServer.
+`ace-champ` is a rust wrapper for linux to execute and monitor AssettoCorsaEVOServer.
 
 ## Usage
 ```
@@ -12,7 +12,7 @@ where `cfg/` is the a directory containing settings.json (`-configjson`) and sea
 ### Examples
 ```
 # launch server installed in /data/steam/AC-EVO-Server using the configuration provided in ./example/
-ace-champ start -S /data/steam/AC-EVO-Server/ ./example/
+ace-champ -S /data/steam/AC-EVO-Server/ start ./example/
 
 # stop server
 ace-champ stop pcup-test/
@@ -36,8 +36,8 @@ make install PREFIX=/path/to/install
 ## Features
 * launch via wine and fork to background
 * redirect output to logfile
-* pass SIGINT/SIGTERM to process
+* SIGHUP to restart
 
 ## TODO
-* ServerLauncher.exe command conversion
-* Parse output for race and change track
+* ServerLauncher.exe config conversion
+* Restart on server crash
